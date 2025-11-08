@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Employee Management</title>
+  <style>
+    body {
+      font-family: 'Poppins', sans-serif;
+      background: linear-gradient(135deg, #f0f4ff, #ffffff);
+      margin: 0;
+      padding: 40px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    h1 {
+      color: #1e3a8a;
+      text-shadow: 1px 1px 3px rgba(0, 0, 0, 0.1);
+    }
+
+    form {
+      background: #ffffff;
+      padding: 25px 40px;
+      border-radius: 10px;
+      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+      display: flex;
+      flex-wrap: wrap;
+      gap: 20px;
+      justify-content: center;
+      margin-bottom: 40px;
+      width: 80%;
+      max-width: 800px;
+    }
+
+    form label {
+      width: 100%;
+      font-weight: 600;
+      color: #333;
+    }
+
+    form input {
+      width: 100%;
+      padding: 10px 15px;
+      border-radius: 6px;
+      border: 1px solid #ccc;
+      transition: 0.3s;
+    }
+
+    form input:focus {
+      border-color: #2563eb;
+      box-shadow: 0 0 5px rgba(37,99,235,0.3);
+      outline: none;
+    }
+
+    button {
+      background-color: #2563eb;
+      color: white;
+      border: none;
+      padding: 10px 25px;
+      border-radius: 6px;
+      cursor: pointer;
+      font-weight: 600;
+      transition: 0.3s;
+    }
+
+    button:hover {
+      background-color: #1d4ed8;
+      transform: translateY(-2px);
+    }
+
+    table {
+      border-collapse: collapse;
+      width: 90%;
+      max-width: 900px;
+      background: white;
+      border-radius: 10px;
+      overflow: hidden;
+      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.1);
+    }
+
+    thead {
+      background-color: #2563eb;
+      color: white;
+    }
+
+    th, td {
+      border: 1px solid #ddd;
+      text-align: center;
+      padding: 12px;
+    }
+
+    tr:nth-child(even) {
+      background-color: #f9fafb;
+    }
+
+    tr:hover {
+      background-color: #eff6ff;
+      transition: 0.3s;
+    }
+
+    /* Action button styles */
+    .action-btn {
+      display: inline-block;
+      padding: 6px 14px;
+      border-radius: 6px;
+      font-weight: 600;
+      text-decoration: none;
+      color: white;
+      transition: 0.3s;
+    }
+
+    .edit-btn {
+      background-color: #2563eb;
+    }
+
+    .edit-btn:hover {
+      background-color: #1d4ed8;
+      transform: translateY(-2px);
+    }
+
+    .delete-btn {
+      background-color: #dc2626;
+    }
+
+    .delete-btn:hover {
+      background-color: #b91c1c;
+      transform: translateY(-2px);
+    }
+
+  </style>
+</head>
+<body>
+  <h1>👨‍💼 Employee Management</h1>
+
+  <form method="post">
+    {% csrf_token %}
+    <label>Employee Name</label>
+    <input type="text" name="name" required>
+
+    <label>Employee Age</label>
+    <input type="text" name="age" required>
+
+    <label>Email Address</label>
+    <input type="email" name="mail" required>
+
+    <label>Date of Joining</label>
+    <input type="date" name="dob" required>
+
+    <button type="submit">➕ Submit</button>
+  </form>
+
+  <table>
+    <thead>
+      <tr>
+        <th>S/No</th>
+        <th>Employee Name</th>
+        <th>Age</th>
+        <th>Email</th>
+        <th>Date of Joining</th>
+        <th colspan="2">Action</th>
+      </tr>
+    </thead>
+    <tbody>
+      {% for i in emp_data %}
+      <tr>
+        <td>{{ forloop.counter }}</td>
+        <td>{{ i.Employee_name }}</td>
+        <td>{{ i.age }}</td>
+        <td>{{ i.Email_address }}</td>
+        <td>{{ i.Date_of_join }}</td>
+        <td><a href="{% url 'edit' i.id %}" class="action-btn edit-btn"> Edit</a></td>
+        <td><a href="{% url 'empl' i.id %}" class="action-btn delete-btn"> Delete</a></td>
+      </tr>
+      {% empty %}
+      <tr>
+        <td colspan="7">No employees found.</td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</body>
+</html>

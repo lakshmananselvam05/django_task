@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Edit Product</title>
+  <style>
+    body {
+      font-family: 'Poppins', sans-serif;
+      background: linear-gradient(135deg, #e8f0ff, #ffffff);
+      margin: 0;
+      padding: 0;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+    }
+
+    .container {
+      background: #fff;
+      width: 400px;
+      padding: 30px 40px;
+      border-radius: 20px;
+      box-shadow: 0 8px 20px rgba(0,0,0,0.1);
+    }
+
+    h2 {
+      text-align: center;
+      color: #333;
+      margin-bottom: 25px;
+      letter-spacing: 1px;
+    }
+
+    label {
+      font-weight: 500;
+      color: #444;
+      display: block;
+      margin-top: 15px;
+    }
+
+    input[type="text"],
+    input[type="number"],
+    input[type="date"] {
+      width: 100%;
+      padding: 10px;
+      margin-top: 6px;
+      border: 1px solid #ccc;
+      border-radius: 8px;
+      font-size: 15px;
+      transition: 0.3s;
+    }
+
+    input:focus {
+      border-color: #007bff;
+      outline: none;
+      box-shadow: 0 0 5px rgba(0,123,255,0.2);
+    }
+
+    .btn-container {
+      display: flex;
+      justify-content: space-between;
+      margin-top: 25px;
+    }
+
+    button {
+      width: 48%;
+      padding: 10px;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+      font-size: 15px;
+      font-weight: 500;
+      transition: 0.3s;
+    }
+
+    .save-btn {
+      background-color: #007bff;
+      color: white;
+    }
+
+    .save-btn:hover {
+      background-color: #0056b3;
+    }
+
+    .delete-btn {
+      background-color: #e63946;
+      color: white;
+    }
+
+    .delete-btn:hover {
+      background-color: #c9182a;
+    }
+
+    .back-link {
+      display: block;
+      text-align: center;
+      margin-top: 20px;
+      text-decoration: none;
+      color: #007bff;
+      font-weight: 500;
+    }
+
+    .back-link:hover {
+      text-decoration: underline;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="container">
+    <h2>Edit Product</h2>
+
+    <form method="post">
+      {% csrf_token %}
+      <label>Product Name</label>
+      <input type="text" name="name" value="{{ prod.Product_Name }}" required>
+
+      <label>Brand Name</label>
+      <input type="text" name="brand" value="{{ prod.Brand_Name }}" required>
+
+      <label>Price</label>
+      <input type="number" name="price" value="{{ prod.Price }}" required>
+
+      <label>Manufacturing Date</label>
+      <input type="date" name="mdata" value="{{ prod.Manufacturing_Date}}" required>
+
+      <div class="btn-container">
+        <button type="submit" class="save-btn">Save Changes</button>
+        <a href="{% url 'product_delete' prod.id %}">
+          <button type="button" class="delete-btn">Delete</button>
+        </a>
+      </div>
+    </form>
+
+    
+  </div>
+
+</body>
+</html>

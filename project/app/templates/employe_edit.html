@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Edit Employee</title>
+  <style>
+    body {
+      font-family: 'Poppins', sans-serif;
+      background: linear-gradient(135deg, #f0f4ff, #ffffff);
+      margin: 0;
+      padding: 50px;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+    }
+
+    form {
+      background: #ffffff;
+      padding: 30px 45px;
+      border-radius: 12px;
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.1);
+      width: 100%;
+      max-width: 500px;
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+
+    h2 {
+      text-align: center;
+      color: #1e3a8a;
+      margin-bottom: 10px;
+      text-shadow: 1px 1px 3px rgba(0,0,0,0.1);
+    }
+
+    label {
+      font-weight: 600;
+      color: #333;
+      margin-bottom: 4px;
+    }
+
+    input {
+      padding: 10px 15px;
+      border: 1px solid #ccc;
+      border-radius: 6px;
+      font-size: 15px;
+      transition: 0.3s;
+    }
+
+    input:focus {
+      border-color: #2563eb;
+      box-shadow: 0 0 5px rgba(37,99,235,0.3);
+      outline: none;
+    }
+
+    button {
+      background-color: #2563eb;
+      color: white;
+      border: none;
+      padding: 10px 25px;
+      border-radius: 6px;
+      cursor: pointer;
+      font-weight: 600;
+      transition: 0.3s;
+      margin-top: 10px;
+    }
+
+    button:hover {
+      background-color: #1d4ed8;
+      transform: translateY(-2px);
+    }
+
+    
+  </style>
+</head>
+<body>
+  <form method="post">
+    {% csrf_token %}
+    <h2>✏️ Edit Employee Details</h2>
+
+    <label>Employee Name</label>
+    <input type="text" value="{{ emp_data.Employee_name }}" name="name" required>
+
+    <label>Employee Age</label>
+    <input type="text" value="{{ emp_data.age }}" name="age" required>
+
+    <label>Email Address</label>
+    <input type="email" value="{{ emp_data.Email_address }}" name="mail" required>
+
+    <label>Date of Joining</label>
+    <input type="date" value="{{ emp_data.Date_of_join }}" name="dob" required>
+
+    <button type="submit">💾 Update</button>
+    
+  </form>
+</body>
+</html>
